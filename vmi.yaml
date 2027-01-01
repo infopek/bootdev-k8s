@@ -1,0 +1,105 @@
+apiVersion: v1
+items:
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"api-httproute","namespace":"default"},"spec":{"hostnames":["synchatapi.internal"],"parentRefs":[{"name":"app-gateway"}],"rules":[{"backendRefs":[{"name":"api-service","port":80}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-04-19T06:48:40Z"
+    generation: 1
+    name: api-httproute
+    namespace: default
+    resourceVersion: "11011"
+    uid: 58a227bd-e246-4c4b-873c-f015fe597895
+  spec:
+    hostnames:
+    - synchatapi.internal
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: app-gateway
+    rules:
+    - backendRefs:
+      - group: ""
+        kind: Service
+        name: api-service
+        port: 80
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-04-19T06:48:40Z"
+        message: Route is accepted
+        observedGeneration: 1
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-04-19T06:48:40Z"
+        message: Resolved all the Object references for the Route
+        observedGeneration: 1
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: gateway.envoyproxy.io/gatewayclass-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: app-gateway
+- apiVersion: gateway.networking.k8s.io/v1
+  kind: HTTPRoute
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{},"name":"web-httproute","namespace":"default"},"spec":{"parentRefs":[{"name":"app-gateway","sectionName":"http"}],"rules":[{"backendRefs":[{"name":"web-service","port":80}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]}}
+    creationTimestamp: "2026-04-19T06:48:44Z"
+    generation: 5
+    name: web-httproute
+    namespace: default
+    resourceVersion: "65526"
+    uid: 38af887d-49c8-4cc7-879a-b4c384b65ab2
+  spec:
+    parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: app-gateway
+      sectionName: http
+    rules:
+    - backendRefs:
+      - group: ""
+        kind: Service
+        name: web-service
+        port: 80
+        weight: 1
+      matches:
+      - path:
+          type: PathPrefix
+          value: /
+  status:
+    parents:
+    - conditions:
+      - lastTransitionTime: "2026-04-21T15:41:05Z"
+        message: Route is accepted
+        observedGeneration: 5
+        reason: Accepted
+        status: "True"
+        type: Accepted
+      - lastTransitionTime: "2026-04-21T15:41:05Z"
+        message: Resolved all the Object references for the Route
+        observedGeneration: 5
+        reason: ResolvedRefs
+        status: "True"
+        type: ResolvedRefs
+      controllerName: gateway.envoyproxy.io/gatewayclass-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: app-gateway
+        sectionName: http
+kind: List
+metadata:
+  resourceVersion: ""
